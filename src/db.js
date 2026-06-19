@@ -37,6 +37,12 @@ export function insertSignal(userId, type, payload, idemKey, nowMs) {
   return stmt.run(userId, type, String(payload), idemKey || null, nowMs);
 }
 
+export function deleteSignal(id) {
+  maybeFail();
+  const stmt = db.prepare('DELETE FROM signals WHERE id = ?');
+  return stmt.run(id);
+}
+
 export function getByIdemKey(idemKey) {
   maybeFail();
   const stmt = db.prepare(
